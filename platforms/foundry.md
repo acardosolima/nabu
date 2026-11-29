@@ -8,7 +8,7 @@ Rules that apply only when the instance documents a Foundry environment. They ad
 | Kind | Typical identifier prefix | Page kind | Readable by an agent |
 |---|---|---|---|
 | Project / folder | `ri.compass.main.folder.` | — (not evidence) | Names, paths, contents |
-| Code repository | `ri.stemma.main.repository.` | reference | Name, published functions; not the source code |
+| Code repository | `ri.stemma.main.repository.` | reference | Source code (via MCP, or a clone pinned to a verified commit) |
 | Dataset | `ri.foundry.main.dataset.` | reference | Schema, lineage |
 | Pipeline Builder pipeline | — | reference | Partially: pseudocode view only |
 | Object type | `ri.ontology.main.object-type.` | reference | Definition, properties, links |
@@ -29,10 +29,15 @@ Rules that apply only when the instance documents a Foundry environment. They ad
 - **Components by prefix:** object and action names often carry a component prefix
   (`[billing]`, `[orders]`, `[search]`, ...). Grouping by prefix is `[inferred]` until the
   reviewer confirms it; a prefix may belong to a component that was absorbed by another.
-- **Code repositories, AIP Logic, Pipeline Builder:** read only what the MCP read tools expose
-  (names, function registry entries, action definitions, lineage). Never clone a repository or
-  export logic to the local machine. Internal logic the tools cannot show is `[unknown]` unless
-  the reviewer states it.
+- **Code repositories:** document them from their actual source. The environment is the source of
+  truth; a local clone may be stale, so read the repository through the MCP, or pin the clone to a
+  commit and verify that commit against the environment. Cite code as `repository @ commit,
+  path:line`.
+- **AIP Logic and Pipeline Builder:** the tools can execute these but often cannot read their
+  internal logic. What cannot be read is `[unknown]` (a capability limit, not a rule). Record the
+  inputs, outputs and effects that lineage and definitions do show. For a Pipeline Builder
+  pipeline, use its pseudocode view or an export when available; never reconstruct a transform
+  from its output data.
 - **Function-backed actions:** document the action type on the same page as the function that
   backs it (the action is the function's entry point). Give the action its own page only when it
   has rules beyond calling the function.
@@ -40,10 +45,6 @@ Rules that apply only when the instance documents a Foundry environment. They ad
   automations) gets a folder `pages/<component>/` with a `system.md` page as its entry point.
 - **Workshop:** record only the object types and actions the module uses. No widgets, layout,
   screens, variables or user journeys.
-- **AIP Logic:** record name and published function. Inputs, outputs and edited objects are
-  `[unknown]` unless a human provides them.
-- **Pipeline Builder:** describe logic only from the pseudocode view or an export; otherwise
-  `[unknown]`. Never reconstruct transformations from output data.
 - **Automations:** a lineage link proves the connection exists. Which side is watched and which is
   triggered comes from the description, so label it `[inferred]` unless the configuration is read.
 - **Existing Foundry documents** (Notepad pages, solution diagrams) are not sources and are not
@@ -56,6 +57,7 @@ Rules that apply only when the instance documents a Foundry environment. They ad
 |---|---|
 | Action's backing function, affected object types (from the action definition) | `[extracted]` |
 | Object type properties and links (from the definition) | `[extracted]` |
+| Behaviour read in a code repository, cited `repository @ commit, path:line` | `[extracted]` |
 | Behaviour stated by the reviewer | `[confirmed]` |
 | Workshop → object type / action (from lineage) | `[extracted]` |
 | Automation → watched object / triggered action (lineage + description) | `[inferred]` |

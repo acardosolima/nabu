@@ -15,10 +15,10 @@ Audits and drift checks are done by the reviewer or by the automated checks, nev
 ## Procedure for every action
 
 1. Read `README.md`, this file, and the platform file named in the instance's `AGENTS.md`.
-2. Read the sources for the target with read-only tools only, **from the environment itself**
-   (the platform file names the tools). Local copies (clones, downloads, exports on the reviewer's
-   machine) are never sources: they may be stale and some content must not be copied out of the
-   platform. What the environment's read tools cannot show is `[unknown]`; ask the reviewer.
+2. Read the sources for the target with read-only tools. The **environment is the source of
+   truth**; read it through the tools the platform file names. A local copy (clone, download,
+   export) may be stale, so use one only when you pin it to a version and verify that version
+   against the environment. What no available tool can read is `[unknown]`; ask the reviewer.
    Pin every source: code by
    repository and commit hash, platform facts by tool and date, documents by identifier.
 3. Fill the template. Label every claim and every Interactions row with evidence and a source.

@@ -37,9 +37,11 @@ decided what mattered. This version makes the work top-down.
 - Foundry: anchors are Carbon workspaces, entry Workshop modules and the actions automations run;
   folders are not evidence; component grouping by name prefix is `[inferred]`.
 - System template: written from the confirmed map, not from existing pages.
-- Sources come from the environment through its read tools only; local copies (clones,
-  downloads) are never sources, and AIP Logic / Pipeline Builder / repository logic is never
-  copied out. Logic the tools cannot show is `[unknown]` unless the reviewer states it.
+- The environment is the source of truth; read it through the platform's tools. A local copy
+  (clone, download, export) may be stale, so use one only when pinned to a version and verified
+  against the environment. Code repositories are documented from their source, cited
+  `repository @ commit, path:line`. AIP Logic and Pipeline Builder internals that no tool can read
+  are `[unknown]` (a capability limit, not a rule).
 
 ### Instance migration
 
