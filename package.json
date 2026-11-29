@@ -1,0 +1,19 @@
+{
+  "name": "nabu",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A small method for producing documentation with AI writer agents and reviewing it quickly.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "node --test tests/"
+  },
+  "devDependencies": {
+    "jsdom": "31.0.1",
+    "markdownlint-cli2": "0.24.2",
+    "mermaid": "12.4.0"
+  }
+}

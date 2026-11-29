@@ -1,0 +1,11 @@
+{
+  // markdownlint rules for nabu and its instances.
+  "config": {
+    "default": true,
+    "MD013": { "line_length": 100, "tables": false, "code_blocks": false },
+    "MD024": { "siblings_only": true },
+    "MD033": false,
+    // Table pipe alignment is cosmetic and costly for agents to keep aligned.
+    "MD060": false
+  }
+}
