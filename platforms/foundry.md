@@ -31,8 +31,10 @@ Rules that apply only when the instance documents a Foundry environment. They ad
   reviewer confirms it; a prefix may belong to a component that was absorbed by another.
 - **Code repositories:** document them from their actual source. The environment is the source of
   truth; a local clone may be stale, so read the repository through the MCP, or pin the clone to a
-  commit and verify that commit against the environment. Cite code as `repository @ commit,
-  path:line`.
+  commit and verify that commit against the environment. Describe the architecture and runtime
+  path; do not transcribe per-function internals — those come from the repository's own doc
+  generator (see `actions.md`, "Code is generated, not transcribed"). Cite code facts as
+  `repository @ commit, path:line`.
 - **AIP Logic and Pipeline Builder:** the tools can execute these but often cannot read their
   internal logic. What cannot be read is `[unknown]` (a capability limit, not a rule). Record the
   inputs, outputs and effects that lineage and definitions do show. For a Pipeline Builder

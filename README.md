@@ -22,6 +22,9 @@ writing and scribes.
 8. **Platform rules live in `platforms/<platform>.md`**, never in the core files.
 9. **The framework grows from use.** A rule or template is added when real pages need it twice
    ("promote on second use"). See `CHANGELOG.md`.
+10. **Code is generated, not transcribed.** Per-function and per-module docs come from the
+    repository's own generator (TypeDoc, JSDoc, Sphinx, rustdoc, ...). The agent writes only
+    purpose, architecture, interactions and decisions. See `actions.md`.
 
 ## Evidence labels
 

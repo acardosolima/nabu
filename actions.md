@@ -55,6 +55,25 @@ A short correct page beats a complete noisy one.
 Facts the reviewer states are cited as `reviewer, YYYY-MM-DD` and labelled `[confirmed]`. This is
 the only case in which an agent writes `[confirmed]`.
 
+## Code is generated, not transcribed
+
+The agent never hand-copies code internals (per-function signatures, per-module API, line-by-line
+behaviour). Those come from the repository's own documentation generator — TypeDoc or JSDoc for
+TypeScript/JavaScript, Sphinx or pdoc for Python, rustdoc, godoc, and so on — which reads the
+source, stays in sync with it, and costs no agent tokens.
+
+On a page for a code repository the agent writes only what a generator cannot:
+
+- **purpose** — what the component is for;
+- **architecture** — the shape and the main runtime path (entry point, how it routes, what it
+  reads and writes), at the level of a diagram, not a line-by-line walk;
+- **interactions** — the arrows to other components;
+- **decisions** — ADRs for choices the code does not explain on its own.
+
+Record the one command that generates the API docs (e.g. `npx typedoc`) and link to where they
+are published, instead of reproducing them. Do not paginate through source files to summarise
+every function.
+
 ## System pages
 
 - Diagrams use Mermaid `C4Context` and `C4Container`. Flow (dynamic) views are separate

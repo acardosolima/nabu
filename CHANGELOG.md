@@ -20,6 +20,20 @@ Each release has an entry. Tags are cut from this file, never by hand.
 - Steps an instance must apply after moving `_nabu` to this version, or "None".
 ```
 
+## v0.4.0 (unreleased)
+
+### Changes
+
+- Code is generated, not transcribed: per-function and per-module documentation comes from the
+  repository's own generator (TypeDoc, JSDoc, Sphinx, rustdoc, ...). The agent writes only
+  purpose, architecture, interactions and decisions, and records the generator command. New rule
+  in `README.md` and section in `actions.md`; `platforms/foundry.md` code-repository rule updated.
+
+### Instance migration
+
+- Replace hand-written per-function / per-module tables on code-repository pages with the
+  architecture + runtime path, plus the generator command and a link to the published API docs.
+
 ## v0.3.0 (unreleased)
 
 Documenting the first system bottom-up produced too much irrelevant information, because nothing
