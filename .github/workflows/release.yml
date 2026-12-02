@@ -1,0 +1,59 @@
+name: Semantic Release
+
+on:
+  push:
+    branches:
+      - master
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+  id-token: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    concurrency: release
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.RELEASE_TOKEN }}
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Test
+        run: |
+          npm ci
+          npm test
+          npm run check
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install Semantic Release
+        run: pip install python-semantic-release==10.7.0
+
+      - name: Semantic Release
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+        run: |
+          set -euo pipefail
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          # No release tag yet: force a patch from 0.0.0, which is v0.0.1.
+          # After that tag exists, conventional commits choose the bump.
+          if git tag --list 'v[0-9]*.[0-9]*.[0-9]*' | grep -q .; then
+            semantic-release version
+          else
+            semantic-release version --patch
+          fi
+          semantic-release publish
