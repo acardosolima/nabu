@@ -8,3 +8,7 @@ instance must do, the entry includes that step. Put it in the commit body as a
 paragraph that starts with `NOTICE:`.
 
 <!-- version list -->
+
+## v0.0.1 (2026-12-02)
+
+- Initial Release
