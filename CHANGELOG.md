@@ -9,6 +9,22 @@ paragraph that starts with `NOTICE:`.
 
 <!-- version list -->
 
+## v0.1.0 (2026-12-02)
+
+### Documentation
+
+- Drop the task ledger from the framework repo
+  ([`f1e9896`](https://github.com/acardosolima/nabu/commit/f1e98966b8cf4a7f590e03f150ecf81dbcd535b9))
+
+- Mark the method-contract tasks complete
+  ([`adbb22a`](https://github.com/acardosolima/nabu/commit/adbb22a63e811086e18b3ab3f2243f3203004e01))
+
+### Features
+
+- Make the method agree with its contract
+  ([`ec5950b`](https://github.com/acardosolima/nabu/commit/ec5950b7ebed691215717c65c30d87945b36f530))
+
+
 ## v0.0.1 (2026-12-02)
 
 - Initial Release
