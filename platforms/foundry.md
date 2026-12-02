@@ -24,11 +24,11 @@ Rules that apply only when the instance documents a Foundry environment. They ad
 - **Anchors in Foundry:** user workspaces (Carbon) and their entry Workshop modules, and execution
   entry points (the action types automations run). Trace from them with `get_resource_graph`
   (module → linked modules, object types, actions) and `view_foundry_action_type` (backing
-  function, affected object types). Folder structure is not evidence: components are spread
-  across folders and copies.
-- **Components by prefix:** object and action names often carry a component prefix
-  (`[billing]`, `[orders]`, `[search]`, ...). Grouping by prefix is `[inferred]` until the
-  reviewer confirms it; a prefix may belong to a component that was absorbed by another.
+  function, affected object types). A name found on that trace, but not reached, is
+  `seen-but-not-reached`. Folder structure is not evidence: components are spread across folders
+  and copies. A name prefix (`[billing]`, `[orders]`, `[search]`, ...) used to group a component
+  is `[inferred]` until the reviewer confirms it; a prefix may belong to a component that was
+  absorbed by another.
 - **Code repositories:** document them from their actual source. The environment is the source of
   truth; a local clone may be stale, so read the repository through the MCP, or pin the clone to a
   commit and verify that commit against the environment. Describe the architecture and runtime
@@ -43,10 +43,13 @@ Rules that apply only when the instance documents a Foundry environment. They ad
 - **Function-backed actions:** document the action type on the same page as the function that
   backs it (the action is the function's entry point). Give the action its own page only when it
   has rules beyond calling the function.
-- **Component pages:** a component made of several resources (repository, function, action,
-  automations) gets a folder `pages/<component>/` with a `system.md` page as its entry point.
-- **Workshop:** record only the object types and actions the module uses. No widgets, layout,
-  screens, variables or user journeys.
+- **Object and link types:** property names and types go in Interface. No values. Link types go
+  in Interactions. Do not transcribe the full definition into a second catalog.
+- **Component pages:** a component made of several resources gets a folder `pages/<component>/`.
+  Its entry page is a `reference` page, not `templates/system.md`. The C4 system page is only
+  the instance's system page.
+- **Workshop:** an explanation page may record the step sequence (trigger, action, effect).
+  Do not record widgets, layout, screens or variables.
 - **Automations:** a lineage link proves the connection exists. Which side is watched and which is
   triggered comes from the description, so label it `[inferred]` unless the configuration is read.
 - **Existing Foundry documents** (Notepad pages, solution diagrams) are not sources and are not

@@ -7,6 +7,7 @@
 [releases]: https://github.com/acardosolima/nabu/releases
 
 A small method for producing documentation with AI writer agents and reviewing it quickly.
+What a correct result is, is in `spec.md`. This file and `actions.md` say how to produce it.
 It covers code, architecture and how components interact. Named after Nabu, the Babylonian god of
 writing and scribes.
 
@@ -14,16 +15,15 @@ writing and scribes.
 
 1. **Prose is the deliverable.** Every page is readable markdown on its own. Structured data lives
    inside the page: front matter and an Interactions table. There is no separate catalog.
-2. **One page, one job.** Default kinds are `reference` (one component or resource) and
-   `explanation` (one flow or system). `how-to` and `tutorial` pages exist only when a real need
-   appears.
-3. **Top-down from anchors.** First a map traced from the points where users and automations
+2. **One page, one job.** Closed kinds are `reference`, `explanation`, `decision` and `map`.
+   `how-to` and `tutorial` pages exist only when a real need appears. See `spec.md`.
+3. **Top-down from anchors.** First a map traced from the points where users or unattended jobs
    enter the system; then one system page (C4 *context* and *container*, `templates/system.md`);
-   then one page per component. Nothing an anchor does not reach is documented. See `actions.md`.
+   then one page per confirmed part. Coverage states are in `spec.md`. See `actions.md`.
 4. **Decisions are ADRs**, one per file, in `decisions/NNNN-title.md`.
 5. **Every claim carries evidence** (see below). The reviewer reads `[inferred]` claims closely.
-6. **Unknowns are explicit but few.** Every page has an `## Unknowns` section listing only what
-   blocks understanding the page's boxes and arrows. Never guessed or modelled.
+6. **Unknowns are explicit.** Silence is not absence. Coverage states and the `## Unknowns` rule
+   are in `spec.md`. Never guessed or modelled.
 7. **Size cap.** A page is at most 150 lines. One change covers one target.
 8. **Platform rules live in `platforms/<platform>.md`**, never in the core files.
 9. **The framework grows from use.** A rule or template is added when real pages need it twice
@@ -50,13 +50,14 @@ Pages that describe interacting parts include this table. Flow diagrams are draw
 | From | Relation | To | Evidence | Source |
 |---|---|---|---|---|
 
-Relations (closed list; extend only through `CHANGELOG.md`): `calls`, `reads`, `writes`,
+Relations (closed list; meanings and extensions are in `spec.md`): `calls`, `reads`, `writes`,
 `triggers`, `watches`, `uses`, `produces`, `contains`.
 
 ## Files
 
 | File | Purpose |
 |---|---|
+| `spec.md` | What a correct result is |
 | `actions.md` | The four writer-agent actions and the safety rules |
 | `review.md` | Reviewer checklist |
 | `templates/` | `map.md`, `system.md`, `reference.md`, `explanation.md`, `adr.md`, `glossary.md` |
@@ -124,7 +125,7 @@ release notes copy that paragraph.
 ```bash
 npm ci          # installs the pinned tools (once)
 npm test        # tests for the check scripts
-npm run check   # markdownlint + offline relative-link check + Mermaid syntax
+npm run check   # markdownlint, relative links, Mermaid syntax, instance page rules
 ```
 
 From an instance root:
