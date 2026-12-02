@@ -17,7 +17,7 @@ not a copy of platform internals, and not a dump of data.
 The writer is an agent. The reviewer is a person. The later reader may never
 have used the original platform.
 
-1. Map from the points where users or automations enter. The reviewer corrects
+1. Map from the points where users or unattended jobs enter. The reviewer corrects
    that map before any page is written.
 2. Write one system page, then one page per confirmed part.
 3. The reviewer accepts a diff, not a whole document.
