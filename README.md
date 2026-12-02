@@ -1,5 +1,11 @@
 # nabu
 
+[![license](https://img.shields.io/badge/license-MIT-blue.svg)][license]
+[![release](https://img.shields.io/github/v/release/acardosolima/nabu)][releases]
+
+[license]: LICENSE
+[releases]: https://github.com/acardosolima/nabu/releases
+
 A small method for producing documentation with AI writer agents and reviewing it quickly.
 It covers code, architecture and how components interact. Named after Nabu, the Babylonian god of
 writing and scribes.
@@ -21,7 +27,7 @@ writing and scribes.
 7. **Size cap.** A page is at most 150 lines. One change covers one target.
 8. **Platform rules live in `platforms/<platform>.md`**, never in the core files.
 9. **The framework grows from use.** A rule or template is added when real pages need it twice
-   ("promote on second use"). See `CHANGELOG.md`.
+   ("promote on second use"). Released changes are recorded in `CHANGELOG.md`.
 10. **Code is generated, not transcribed.** Per-function and per-module docs come from the
     repository's own generator (TypeDoc, JSDoc, Sphinx, rustdoc, ...). The agent writes only
     purpose, architecture, interactions and decisions. See `actions.md`.
@@ -55,7 +61,7 @@ Relations (closed list; extend only through `CHANGELOG.md`): `calls`, `reads`, `
 | `review.md` | Reviewer checklist |
 | `templates/` | `map.md`, `system.md`, `reference.md`, `explanation.md`, `adr.md`, `glossary.md` |
 | `platforms/` | Platform-specific rules (one file per platform) |
-| `CHANGELOG.md` | Versions, instance migration steps, framework growth rules |
+| `CHANGELOG.md` | Release notes, written by the release workflow |
 
 ## Using nabu in a project
 
@@ -64,8 +70,11 @@ A project documented with nabu is an *instance*: its own git repository with nab
 ```bash
 git init my-docs && cd my-docs
 git submodule add <nabu-repo-url> _nabu
-git -C _nabu checkout v0.1
+git -C _nabu checkout v0.0.1
 ```
+
+Pin `_nabu` to a release tag (`vX.Y.Z`), never to a branch. `v0.0.1` is the first
+release. Later tags are on the [releases page][releases].
 
 Instance layout:
 
@@ -82,10 +91,33 @@ my-docs/
 
 ### Updating an instance
 
+A release does not update an instance by itself. The version on an instance is
+the tag `_nabu` is checked out at.
+
 1. `git -C _nabu describe --tags` and note the current version.
 2. `git -C _nabu fetch --tags` and check out the new tag.
-3. Apply every "Instance migration" step in `CHANGELOG.md` between the two versions.
-4. Commit the submodule pointer together with the migration changes.
+3. Read the entries in `_nabu/CHANGELOG.md` between the two versions. Apply any
+   instance migration noted there.
+4. Commit the submodule pointer together with those changes.
+
+## Releases
+
+Pushing to `master` runs `.github/workflows/release.yml`. It versions this
+repository from conventional commits, writes `CHANGELOG.md`, tags `vX.Y.Z`, and
+publishes a GitHub release. The first release, while no release tag exists, is
+`v0.0.1`. This repository is not published to npm. The release is the tag.
+The job pushes that commit and tag with the `RELEASE_TOKEN` secret, which is
+what the master ruleset allows to bypass the pull-request rule.
+
+`feat` bumps the minor version. `fix` and `perf` bump the patch version. A
+`BREAKING CHANGE:` footer bumps the minor version while the major version is 0,
+and the major version from 1.0.0 on. `chore`, `docs`, `ci`, `refactor`, `test`,
+`style` and `build` do not bump the version. Do not edit the `version` field
+in `package.json` by hand.
+
+When a change requires an instance to do something after moving `_nabu`, put
+the steps in the commit body as a paragraph that starts with `NOTICE:`. The
+release notes copy that paragraph.
 
 ## Checks
 

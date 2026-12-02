@@ -1,7 +1,9 @@
 {
   "name": "nabu",
-  "version": "0.1.0",
+  "version": "0.0.0",
   "private": true,
+  "license": "MIT",
+  "author": "Adriano Lima",
   "description": "A small method for producing documentation with AI writer agents and reviewing it quickly.",
   "type": "module",
   "engines": {
@@ -9,7 +11,7 @@
   },
   "scripts": {
     "check": "node scripts/check.mjs",
-    "test": "node --test tests/"
+    "test": "node --test tests/*.mjs"
   },
   "devDependencies": {
     "jsdom": "31.0.1",
