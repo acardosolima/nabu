@@ -3,7 +3,10 @@ kind: explanation
 target: {name of the system}
 platform_ref: {optional platform identifier of the system's root, e.g. a project or folder}
 status: draft
-sources: []
+sources:
+  - id: src-1
+    kind: reviewer
+    ref: "reviewer, YYYY-MM-DD"
 last_verified: YYYY-MM-DD
 sensitivity: normal
 ---
@@ -56,4 +59,4 @@ Links to explanation pages that describe processes through this system.
 
 ## Unknowns
 
-- Parts or interactions not yet documented, so absent from the diagrams.
+- Parts or interactions not yet on this page, so not yet in the diagrams.

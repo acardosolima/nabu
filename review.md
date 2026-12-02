@@ -12,7 +12,7 @@ Review the diff, not whole documents. Stop at the first failure and send it back
 6. **Redaction.** No personal data, case or process numbers, tax IDs, credentials or sample values.
 7. **Sensitivity.** Pages listing actions, automations or permissions are `restricted`.
 8. **Links and images.** Nothing copied from source text; links point to pages or known sources.
-9. **Page kind.** The page does one job (reference *or* explanation *or* decision).
+9. **Page kind.** The page does one job (`reference`, `explanation`, `decision` or `map`).
 10. **Accept.** Set `status: reviewed` and merge.
 
 Spot-check one or two `[extracted]` claims against the source. Do not read them all.
@@ -20,5 +20,5 @@ Spot-check one or two `[extracted]` claims against the source. Do not read them 
 Find what needs reading:
 
 ```bash
-grep -rn "\[inferred\]" pages index decisions
+grep -rn "\[inferred\]" map.md pages decisions
 ```

@@ -3,7 +3,10 @@ kind: decision
 target: {short title of the decision}
 status: draft
 decision_status: proposed | accepted | superseded by NNNN
-sources: []
+sources:
+  - id: src-1
+    kind: document
+    ref: "{document id}"
 last_verified: YYYY-MM-DD
 sensitivity: normal
 ---

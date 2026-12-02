@@ -5,9 +5,9 @@ These four actions are the whole set. Anything else is done by the reviewer.
 
 | Action | Input | Output | Must not |
 |---|---|---|---|
-| `map` | One or more anchors: the points where users or automations enter the system | One raw map from `templates/map.md`: components → resources → links, traced from the anchors | Include anything an anchor does not reach; describe behaviour |
+| `map` | One or more anchors: the points where users or unattended jobs enter | One raw map from `templates/map.md`, including coverage of what the trace saw | Describe behaviour for a row that is not `reached`; treat a folder listing as evidence |
 | `document` | One target on the confirmed map | One new page from the matching template (plus glossary entries) | Touch any other page; add anything that does not explain the target's box and arrows |
-| `update` | One existing page | A diff to that page; `last_verified` refreshed; changed claims re-labelled | Rewrite sections whose facts did not change |
+| `update` | One existing page | A diff to that page; `status` set back to `draft`; `last_verified` refreshed; changed claims re-labelled | Rewrite sections whose facts did not change; leave `status: reviewed` |
 | `record-decision` | One decision and its source | One ADR from `templates/adr.md` | Invent rationale that is not in the source |
 
 Audits and drift checks are done by the reviewer or by the automated checks, never by an agent.
@@ -19,8 +19,9 @@ Audits and drift checks are done by the reviewer or by the automated checks, nev
    truth**; read it through the tools the platform file names. A local copy (clone, download,
    export) may be stale, so use one only when you pin it to a version and verify that version
    against the environment. What no available tool can read is `[unknown]`; ask the reviewer.
-   Pin every source: code by
-   repository and commit hash, platform facts by tool and date, documents by identifier.
+   Pin every source as an `id`, `kind` (`code`, `platform`, `document` or `reviewer`) and `ref`,
+   as specified in `spec.md`. Code by repository and commit, platform facts by tool and date,
+   documents by identifier, reviewer statements as `reviewer, YYYY-MM-DD`.
 3. Fill the template. Label every claim and every Interactions row with evidence and a source.
 4. Put everything you could not read in `## Unknowns`. When two sources disagree (for example a
    platform description and the code), record both claims, each with its label and source, under
@@ -35,20 +36,21 @@ If a template or rule is missing, follow the closest one and add the gap to the 
 
 ## Order of work: top-down from anchors
 
-1. **Map.** Pick the anchors (user workspaces and entry modules; execution entry points such as
-   the action an automation runs). Trace from them with lineage and definitions only. Assign each
-   resource to a component by evidence (a name prefix is `[inferred]`). The reviewer corrects the
-   raw map before any page is written. Folder structure is not evidence of anything.
+1. **Map.** Pick the anchors: the points where users or unattended jobs enter. The platform
+   file names which points to trace and which facts count as evidence. Record coverage as
+   `reached`, `seen-but-not-reached` or `unreadable` (`templates/map.md`). Assign each reached
+   resource to a component by evidence. The reviewer corrects the raw map before any page is
+   written.
 2. **System page.** `document` on the system writes `templates/system.md` from the confirmed
-   map: one box per component, one line each, the main flow.
-3. **Component pages.** One per box, containing only what explains that box and its arrows.
+   map: one box per reached component, one line each, the main flow.
+3. **Component pages.** One per confirmed box, containing only what explains that box and its
+   arrows.
 
 ## Relevance rule
 
-Leave out everything an anchor does not reach or that does not explain a box or arrow on the map:
-existing platform documents (notes, diagrams), test and demo apps, out-of-scope lists, lists of
-read-only types, history. `## Unknowns` lists only what blocks understanding a box or an arrow.
-A short correct page beats a complete noisy one.
+Leave behavior pages free of anything that does not explain a box or an arrow. The map still
+names what the trace saw and what could not be read. `## Unknowns` lists only what blocks
+understanding a box or an arrow. A short correct page beats a complete noisy one.
 
 ## Statements by the reviewer
 
@@ -94,3 +96,4 @@ every function.
   `sensitivity: restricted`.
 - **No installs during a run.** Tools are installed and pinned by the reviewer beforehand.
 - **Never set `status: reviewed`, and never set `[confirmed]` except for reviewer statements.**
+  `update` sets `status` back to `draft`.
